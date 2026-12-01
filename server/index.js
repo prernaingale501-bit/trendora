@@ -5,6 +5,9 @@ import { resolve, extname } from 'node:path';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 
 const port = Number(process.env.API_PORT || 8787);
+const previewMode = process.env.TRENDORA_PREVIEW_MODE === '1';
+const adminEmail = process.env.TRENDORA_ADMIN_EMAIL || (previewMode ? '' : 'admin@trendora.demo');
+const adminPassword = process.env.TRENDORA_ADMIN_PASSWORD || (previewMode ? '' : 'TrendoraAdmin123!');
 const root = resolve(process.cwd());
 const dataDir = resolve(process.env.TRENDORA_DATA_DIR || resolve(root, 'server/data'));
 const dataFile = resolve(dataDir, 'marketplace.json');
@@ -38,7 +41,7 @@ createServer(async (req,res) => {
     }
     if (url.pathname === '/api/auth/login' && req.method === 'POST') {
       const { email='', password='' } = await bodyOf(req); let user;
-      if (String(email).toLowerCase() === (process.env.TRENDORA_ADMIN_EMAIL || 'admin@trendora.demo').toLowerCase() && String(password) === (process.env.TRENDORA_ADMIN_PASSWORD || 'TrendoraAdmin123!')) user={ id:'admin', name:'TRENDORA Admin', email:String(email).toLowerCase(), role:'admin', status:'approved' };
+      if (adminEmail && adminPassword && String(email).toLowerCase() === adminEmail.toLowerCase() && String(password) === adminPassword) user={ id:'admin', name:'TRENDORA Admin', email:String(email).toLowerCase(), role:'admin', status:'approved' };
       else { const db=await readDb(), vendor=db.vendors.find(v=>v.email===String(email).toLowerCase()); if (!vendor || !timingSafeEqual(Buffer.from(vendor.passwordHash),Buffer.from(hash(String(password))))) return send(res,401,{error:'Email or password is incorrect.'}); if (vendor.status !== 'approved') return send(res,403,{error:`Your vendor application is ${vendor.status}. You can sign in once it is approved.`}); user={id:vendor.id,name:vendor.ownerName,email:vendor.email,role:'vendor',status:vendor.status,storeName:vendor.storeName}; }
       const token=randomBytes(32).toString('hex'); sessions.set(token,user); return send(res,200,{token,user});
     }

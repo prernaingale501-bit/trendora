@@ -15,7 +15,6 @@ The Vite server proxies `/api` to `http://localhost:8787`. Vendor applications, 
 ## Demo admin
 
 - Email: `admin@trendora.demo`
-- Password: `TrendoraAdmin123!`
 
 Vendors apply at `/vendor/register`. An admin reviews applications at `/admin`; approved vendors can then sign in at `/vendor` with the email and password used in their application.
 
@@ -27,6 +26,6 @@ This file-backed API is intended for local demos. A public deployment should use
 
 The Render Blueprint in [`render.yaml`](render.yaml) builds and serves the storefront and API together. Create a new Blueprint from this GitHub repository, then set `TRENDORA_ADMIN_EMAIL` and `TRENDORA_ADMIN_PASSWORD` when Render prompts for the required secrets.
 
-**Live site:** Not deployed yet. Render assigns the public URL after the Blueprint is created; add that URL here once the deployment is live.
+**Temporary preview:** [Open TRENDORA](https://twenty-zoos-deny.loca.lt). This preview is served through a temporary tunnel and is only available while the local app and tunnel are running.
 
 The free Blueprint uses the server's local JSON store, which can be reset when the service restarts or redeploys. Attach persistent storage or move to a managed database before relying on public vendor applications and approvals.
