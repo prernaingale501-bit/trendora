@@ -2,7 +2,7 @@
 
 React, TypeScript, Redux Toolkit storefront with a local Node API for vendor onboarding and admin approval.
 
-**Live preview (temporary):** [Open TRENDORA](https://twenty-zoos-deny.loca.lt)
+**Live website:** [https://prernaingale501-bit.github.io/trendora/](https://prernaingale501-bit.github.io/trendora/)
 
 ## Run locally
 
@@ -28,6 +28,6 @@ This file-backed API is intended for local demos. A public deployment should use
 
 The Render Blueprint in [`render.yaml`](render.yaml) builds and serves the storefront and API together. Create a new Blueprint from this GitHub repository, then set `TRENDORA_ADMIN_EMAIL` and `TRENDORA_ADMIN_PASSWORD` when Render prompts for the required secrets.
 
-This preview is served through a temporary tunnel and is only available while the local app and tunnel are running.
+GitHub Pages publishes the static storefront. Vendor registration, account sign-in, and admin approval require the separate Node API and are not available on this static Pages deployment.
 
 The free Blueprint uses the server's local JSON store, which can be reset when the service restarts or redeploys. Attach persistent storage or move to a managed database before relying on public vendor applications and approvals.
