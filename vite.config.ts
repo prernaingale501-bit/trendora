@@ -6,8 +6,6 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 8764,
-    host: '0.0.0.0',
-    allowedHosts: ['.loca.lt'],
-    proxy: { '/api': 'http://localhost:8788' },
+    proxy: { '/api': 'http://localhost:8787' },
   },
 });
