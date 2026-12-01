@@ -4,6 +4,8 @@ React, TypeScript, Redux Toolkit storefront with a local Node API for vendor onb
 
 **Live website:** [https://prernaingale501-bit.github.io/trendora/](https://prernaingale501-bit.github.io/trendora/)
 
+The site deploys from `main` whenever a commit is pushed.
+
 ## Run locally
 
 Start both the API and Vite together:
