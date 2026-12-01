@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: trendora-marketplace
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRENDORA_ADMIN_EMAIL
+        sync: false
+      - key: TRENDORA_ADMIN_PASSWORD
+        sync: false

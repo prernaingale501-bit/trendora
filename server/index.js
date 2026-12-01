@@ -6,7 +6,7 @@ import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 
 const port = Number(process.env.API_PORT || 8787);
 const root = resolve(process.cwd());
-const dataDir = resolve(root, 'server/data');
+const dataDir = resolve(process.env.TRENDORA_DATA_DIR || resolve(root, 'server/data'));
 const dataFile = resolve(dataDir, 'marketplace.json');
 const sessions = new Map();
 const mime = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.webp':'image/webp' };
