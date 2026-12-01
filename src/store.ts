@@ -3,7 +3,7 @@ import { api, MarketplaceUser, VendorApplication } from './api';
 
 export type Product = { id:number; name:string; brand:string; price:number; oldPrice:number; rating:number; category:string; color:string; sizes:string[]; image:string; tag?:string };
 const photos = [
- 'photo-1539109617613-2b6c6f5fef3e','photo-1529139574466-a303027c1d8b','photo-1483985988355-763728e1935b','photo-1534528741775-53994a69daeb','photo-1525507119028-ed4c629a60a3','photo-1515886657613-9f3515b0c78f','photo-1542291026-7eec264c27ff','photo-1521572163474-6864f9cf17ab','photo-1490481651871-ab68de25d43d','photo-1541099649105-f69ad21f3246','photo-1503342217505-b0a15ec3261c','photo-1529139574466-a303027c1d8b'
+ 'photo-1534528741775-53994a69daeb','photo-1529139574466-a303027c1d8b','photo-1483985988355-763728e1935b','photo-1534528741775-53994a69daeb','photo-1525507119028-ed4c629a60a3','photo-1515886657613-9f3515b0c78f','photo-1542291026-7eec264c27ff','photo-1521572163474-6864f9cf17ab','photo-1490481651871-ab68de25d43d','photo-1541099649105-f69ad21f3246','photo-1503342217505-b0a15ec3261c','photo-1529139574466-a303027c1d8b'
 ];
 const names = ['Sculpted satin midi dress','Everyday oversized blazer','Cloud-soft cotton shirt','Luna leather shoulder bag','Weekend knit co-ord','The perfect straight jean','Retro court sneakers','Ribbed essential tank','Sundown linen set','Modern utility trousers','Soft-focus slip dress','Studio sport jacket'];
 const brands = ['AUREL','FORME','STUDIO NO. 8','MAISON MIRA','DAYLIGHT','NORTH & NINE'];
